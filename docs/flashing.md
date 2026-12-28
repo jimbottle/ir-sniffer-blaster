@@ -10,8 +10,8 @@ are two ways to run ESPHome:
 ## Prerequisites
 
 - Hardware wired per [`docs/wiring.md`](wiring.md).
-- `secrets.yaml` created from the template and filled in — all five keys:
-  `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ota_password`, `ap_password`:
+- `secrets.yaml` created from the template and filled in — all four keys:
+  `wifi_ssid`, `wifi_password`, `api_encryption_key`, `ota_password`:
   ```bash
   cp secrets.yaml.example secrets.yaml
   # edit it; generate the API key with:
@@ -32,9 +32,9 @@ are two ways to run ESPHome:
    Pick the serial port when prompted. On macOS it appears as
    `/dev/cu.usbserial-*` or `/dev/cu.usbmodem*` (not `/dev/ttyUSB*` — that's Linux).
    *(HA add-on: install via "Plug into this computer".)*
-4. Confirm it joins WiFi and appears in Home Assistant / responds at
-   `http://ir-blaster-livingroom.local/` (the config uses DHCP; the boot log prints
-   the assigned IP — reserve it on your router).
+4. Confirm it joins WiFi and appears in Home Assistant, or that `esphome logs` reaches
+   `ir-blaster-livingroom.local` (the config uses DHCP; the boot log prints the
+   assigned IP — reserve it on your router). The board serves no web page.
 
 ## Later updates (over the air)
 

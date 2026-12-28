@@ -6,7 +6,7 @@ unticked items genuinely haven't been exercised yet.
 ## Build & connectivity
 
 - [x] `esphome run` compiles with no errors.
-- [x] Device joins WiFi (2.4GHz); web server reachable at
+- [x] Device joins WiFi (2.4GHz); web server (removed 2026-12-28) reachable at
       `http://ir-blaster-livingroom.local/` (DHCP; address held by lease reuse,
       router reservation pending — `home-assistant-pi-6sf`).
 - [x] Adopted in Home Assistant. *(Corrected 2026-08-07 — this was stale, not pending.

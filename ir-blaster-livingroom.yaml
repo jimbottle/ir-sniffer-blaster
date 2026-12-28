@@ -43,15 +43,6 @@ wifi:
   #   static_ip: 192.168.0.150
   #   gateway: 192.168.0.1
   #   subnet: 255.255.255.0
-  # Recovery fallback: if the WiFi join fails (wrong creds, wrong band, out of
-  # range), the board hosts its own AP so it stays reachable for reconfig without
-  # dragging out a USB cable.
-  ap:
-    ssid: "IR-Blaster Fallback"
-    password: !secret ap_password
-
-# Serves a WiFi-setup page while the fallback AP is active.
-captive_portal:
 
 api:
   encryption:
@@ -73,9 +64,6 @@ api:
 ota:
   - platform: esphome
     password: !secret ota_password
-
-web_server:
-  port: 80              # manual control + status at http://<ip>/
 
 # IR RECEIVE (sniff + capture) — 5990 white wire (IRin, receiver output) -> GPIO14
 remote_receiver:

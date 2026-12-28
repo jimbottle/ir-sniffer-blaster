@@ -52,11 +52,6 @@ logger:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  ap:
-    ssid: "IR-Blaster Fallback"
-    password: !secret ap_password
-
-captive_portal:
 
 api:
   encryption:

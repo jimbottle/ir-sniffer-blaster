@@ -45,18 +45,18 @@
 
 - **Addressing.** The config uses **DHCP** — reserve the device's address on your
   router (find it in the boot log or the router's client list; MAC is on the ESP32).
-  Reachable by name at `http://ir-blaster-livingroom.local/` regardless of IP. To pin
+  Reachable by name at `ir-blaster-livingroom.local` regardless of IP. To pin
   a static IP in firmware instead, uncomment the `manual_ip:` block in the YAML.
-- **Locked out? Use the fallback AP.** If the WiFi join fails (wrong creds, wrong
-  band, out of range), the board hosts its own access point named
-  **`IR-Blaster Fallback`** (password = `ap_password` from `secrets.yaml`). Connect to
-  it and browse to the captive portal to fix the network config — no USB cable needed.
-- If the device never appears in HA but the web server responds, check the
+- **Locked out? Reflash over USB.** There is no fallback access point and no web page:
+  both served a firmware upload form with no login. So before the WiFi name or password
+  changes, send the new ones over the air **while the old network still works**. After
+  that it takes a USB-C **data** cable.
+- If the device never appears in HA but `esphome logs` connects, check the
   `api_encryption_key` matches what HA has stored.
 
 ## ESPHome version note
 
-`requirements.txt` pins **ESPHome 2026.6.2**, the version this config was validated
+`requirements.txt` pins **ESPHome 2026.7.4**, the version this config was validated
 against (`esphome config` passes). It ships the **current** `api:` → `actions:` /
 `action:` syntax. **Older ESPHome installs (pre-rename) used `api:` → `services:` /
 `service:`.** If you unpin and a build fails on that block complaining about
@@ -71,7 +71,7 @@ for your installed version.
 1. Compiles cleanly? (`esphome run` finishes with no errors.)
 2. On WiFi? (appears in the router's client list; the boot log prints the IP.) Note
    the ESP32 is **2.4GHz-only** — a 5GHz SSID shows as "no networks found".
-3. Web server up at `http://ir-blaster-livingroom.local/`?
+3. Does `esphome logs ir-blaster-livingroom.yaml` connect?
 4. Receiver: any decoded/raw line on a remote press in `esphome logs`?
 5. Transmitter: does a known button actuate the real device?
    **⚠️ If this is your symptom:** since 2026-08-17 ~23:48 the blaster has been
